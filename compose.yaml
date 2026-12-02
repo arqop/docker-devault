@@ -1,0 +1,19 @@
+services:
+  devault:
+    image: ghcr.io/arqop/devault:v1.2.1
+    platform: linux/amd64
+    restart: unless-stopped
+    stop_grace_period: 2m
+    user: "10001:10001"
+    ports:
+      - "33039:33039/tcp"
+    volumes:
+      - ./devault-data:/home/devault/.devault
+    healthcheck:
+      test: ["CMD", "devault-cli", "-datadir=/home/devault/.devault", "-conf=/home/devault/.devault/devault.conf", "getblockchaininfo"]
+      interval: 30s
+      timeout: 10s
+      retries: 8
+      start_period: 2m
+    logging:
+      driver: local
