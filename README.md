@@ -1,5 +1,7 @@
 # ARQOP DeVault Core image
 
+[![Image build](https://github.com/arqop/docker-devault/actions/workflows/publish.yml/badge.svg)](https://github.com/arqop/docker-devault/actions/workflows/publish.yml)
+
 Builds DeVault Core v1.2.1 from the pinned upstream `devault-legacy` commit `c41fda5fbd141871eec81ced1db8ea7ee3bcd2d5`. The image targets `linux/amd64`, runs as UID/GID `10001:10001`, and invokes `devaultd` directly.
 
 - Upstream source for this deployed version: https://github.com/devaultcrypto/devault-legacy

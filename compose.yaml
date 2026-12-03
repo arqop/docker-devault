@@ -1,5 +1,7 @@
 services:
   devault:
+    networks:
+      - devault_rpc_backend
     image: ghcr.io/arqop/devault:v1.2.1
     platform: linux/amd64
     restart: unless-stopped
@@ -17,3 +19,11 @@ services:
       start_period: 2m
     logging:
       driver: local
+
+networks:
+  devault_rpc_backend:
+    driver: bridge
+    enable_ipv6: true
+    ipam:
+      config:
+        - subnet: "10.240.10.0/24"
