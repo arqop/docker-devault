@@ -2,7 +2,7 @@ services:
   devault:
     networks:
       - devault_rpc_backend
-    image: ghcr.io/arqop/devault:v1.2.1
+    image: ghcr.io/arqop/devault:v1.2.1-arqop1
     platform: linux/amd64
     restart: unless-stopped
     stop_grace_period: 2m
